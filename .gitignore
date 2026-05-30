@@ -1,0 +1,17 @@
+# Connect IQ build outputs
+bin/
+*.prg
+*.iq
+
+# Generated/cache files
+*.mir
+*.mbc
+
+# Local IDE settings
+.vscode/settings.json
+.vscode/launch.json
+
+# Developer signing key
+developer_key
+*.der
+*.key
