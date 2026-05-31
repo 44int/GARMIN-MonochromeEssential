@@ -1,5 +1,6 @@
 <drawables>
     <bitmap id="LauncherIcon" filename="LauncherIcon.png" />
+    <bitmap id="BackgroundLowerGlow" filename="background_lower_glow.png" dithering="none" />
     <bitmap id="IconHeart" filename="icon_heart.png" dithering="none" />
     <bitmap id="IconBattery" filename="icon_battery.png" dithering="none" />
     <bitmap id="IconCalories" filename="icon_calories.png" dithering="none" />

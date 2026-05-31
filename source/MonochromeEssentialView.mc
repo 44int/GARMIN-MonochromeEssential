@@ -41,9 +41,10 @@ class MonochromeEssentialView extends WatchUi.WatchFace {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
 
+        dc.drawBitmap(0, 0, WatchUi.loadResource($.Rez.Drawables.BackgroundLowerGlow) as BitmapResource);
         drawDate(dc, w);
         drawTime(dc, w);
-        // drawGrid(dc, w);
+        drawGrid(dc, w);
         drawMetrics(dc, w);
         drawBottomBattery(dc, w, h);
     }
@@ -77,7 +78,7 @@ class MonochromeEssentialView extends WatchUi.WatchFace {
         var info = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
         var dateText = Lang.format("$1$/$2$ $3$", [info.month, info.day, dayName(info.day_of_week as Number)]);
 
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(w / 2, 18, Graphics.FONT_MEDIUM, dateText, Graphics.TEXT_JUSTIFY_CENTER);
 
         dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_BLACK);
@@ -99,33 +100,22 @@ class MonochromeEssentialView extends WatchUi.WatchFace {
 
         var timeText = pad2(displayHour) + ":" + pad2(now.min);
 
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.drawText((w / 2) - 20, 59, Graphics.FONT_NUMBER_HOT, timeText, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText((w / 2) - 20, 55, Graphics.FONT_NUMBER_HOT, timeText, Graphics.TEXT_JUSTIFY_CENTER);
+        dc.drawText((w / 2) - 19, 55, Graphics.FONT_NUMBER_HOT, timeText, Graphics.TEXT_JUSTIFY_CENTER);
 
-        dc.drawText(w - 78, 93, Graphics.FONT_SYSTEM_TINY, ampm, Graphics.TEXT_JUSTIFY_LEFT);
-        dc.drawText(w - 80, 125, Graphics.FONT_MEDIUM, pad2(now.sec), Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(w - 78, 89, Graphics.FONT_SYSTEM_TINY, ampm, Graphics.TEXT_JUSTIFY_LEFT);
+        dc.drawText(w - 80, 121, Graphics.FONT_MEDIUM, pad2(now.sec), Graphics.TEXT_JUSTIFY_LEFT);
     }
 
     function drawGrid(dc as Dc, w as Numeric) as Void {
-        var left = 58;
-        var right = w - 58;
-        var y1 = 164;
-        var y2 = 234;
-        var y3 = 298;
-        var c1 = w / 3;
-        var c2 = w * 2 / 3;
+        var left = 30;
+        var right = w - 30;
+        var y1 = 180;
 
         dc.setColor(Graphics.COLOR_DK_GRAY, Graphics.COLOR_BLACK);
         dc.setPenWidth(1);
-        // dc.drawLine(left, y1, right, y1);
-        dc.drawLine(left, y2, right, y2);
-        dc.drawLine(left, y3, right, y3);
-        dc.drawLine(c1, y1 + 1, c1, y1 + 12);
-        dc.drawLine(c2, y1 + 1, c2, y1 + 12);
-        dc.drawLine(c1, y2 - 6, c1, y2 + 6);
-        dc.drawLine(c2, y2 - 6, c2, y2 + 6);
-        dc.drawLine(c1, y3 - 12, c1, y3 - 1);
-        dc.drawLine(c2, y3 - 12, c2, y3 - 1);
+        dc.drawLine(left, y1, right, y1);
     }
 
     function drawMetrics(dc as Dc, w as Numeric) as Void {
@@ -160,8 +150,8 @@ class MonochromeEssentialView extends WatchUi.WatchFace {
         var left = w * 22 / 100;
         var center = w * 49 / 100;
         var right = w * 77 / 100;
-        var top = 180;
-        var bottom = 248;
+        var top = 185;
+        var bottom = 252;
 
         drawHeartCell(dc, left, top, heartRateText);
         drawBodyBatteryCell(dc, center, top, bodyBatteryText);
@@ -239,7 +229,7 @@ class MonochromeEssentialView extends WatchUi.WatchFace {
 
     function drawIconValueAt(dc as Dc, x as Numeric, y as Numeric, value as String, icon as BitmapResource, iconX as Numeric, iconY as Numeric, textX as Numeric) as Void {
         dc.drawBitmap(iconX, iconY, icon);
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(textX, y + 33, Graphics.FONT_TINY, value, Graphics.TEXT_JUSTIFY_CENTER);
     }
 
@@ -297,8 +287,8 @@ class MonochromeEssentialView extends WatchUi.WatchFace {
         }
         dc.fillRectangle(bx + 31, by + 3, 3, 12);
 
-        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_BLACK);
-        dc.drawText(w / 2 - 3, h - 64, Graphics.FONT_XTINY, battery.toString() + "%", Graphics.TEXT_JUSTIFY_LEFT);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(w / 2 + 5, h - 64, Graphics.FONT_SYSTEM_XTINY, battery.toString() + "%", Graphics.TEXT_JUSTIFY_LEFT);
         dc.drawBitmap((w / 2) - 38, h - 20, WatchUi.loadResource($.Rez.Drawables.GarminLogo) as BitmapResource);
     }
 }
